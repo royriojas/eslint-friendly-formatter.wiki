@@ -1,4 +1,5 @@
-Writing an eslint reporter/formatter is simple. Just provide a module that exports a function that will receive the results from the execution of eslint.
+## overview
+Writing an [eslint](https://github.com/eslint/eslint) reporter/formatter is simple. Just provide a module that exports a function that will receive the results from the execution of [eslint](https://github.com/eslint/eslint).
 
 so the simplest formatter will be something like:
 
