@@ -10,11 +10,13 @@ module.exports = function (results) {
 }
 ```
 
-The previous will just print something like
+So running `eslint` with this custom formatter:
 
 ```bash
 eslint -f './my-awesome-formatter' grunt-deps/
-
+```
+The output will be
+```
 [
   {
     "filePath": "path/to/file.js",
@@ -78,9 +80,15 @@ module.exports = function (results) {
 
 which will result in something like this when executed with eslint
 
+So running `eslint` with this custom formatter:
+
 ```bash
 eslint -f './my-awesome-formatter' grunt-deps/
+```
 
+The output will be
+
+```bash
 Errors: 2, Warnings: 4
 ```
 
@@ -132,11 +140,14 @@ module.exports = function (results) {
 };
 ```
 
-which will produce something like
+So running `eslint` with this custom formatter:
 
 ```bash
 eslint -f './my-awesome-formatter' grunt-deps/
+```
+The output will be
 
+```bash
 error space-infix-ops
   grunt-deps/configs/bundler.js:6:8
 error semi
@@ -153,20 +164,21 @@ warning no-unused-vars
 
 ## Final words
 
-More complex reportes could written by grouping differently the errors and warnings and grouping the rule ids.
+More complex reporters could written by grouping differently the errors and warnings and/or grouping the ruleIds.
 
 I find that a reporter is easier to use if:
 
 - the errors are reported at the end
-- the files are printed using the format
+- the files are printed using the following format
 
-```bash
-file:line:colum
-```
+  ```bash
+  file:line:colum
+  ```
 
-Since that allows modern fancy terminals to make them links to files that open in your favorite editor. Mine's favorite is [Sublime Text 3](http://www.sublimetext.com/3) but this should work on other editors and IDEs.
+  Since that allows modern fancy terminals to make them links to files that open in your favorite editor. Mine's    
+  favorite is [Sublime Text 3](http://www.sublimetext.com/3) but this should work on other editors and IDEs.
 
-Others prefer to concentrate in a given error first, so you can group all the errors and warnings by the ruleId of the the rule they are violating. In the end it is a matter of preferences.
+Other persons prefer to concentrate in a given error first, so you can group all the errors and warnings by the ruleId of the the rule they are violating. In the end it is a matter of preferences.
 
 ## Bonus:
 
@@ -216,11 +228,15 @@ module.exports = function (results) {
 };
 ```
 
-This will just print 
+So running `eslint` with this custom formatter:
 
 ```bash
 AF_SKIP_WARNINGS=true eslint -f './my-awesome-formatter' grunt-deps/
+```
 
+The output will be
+
+```bash
 error space-infix-ops
   grunt-deps/configs/bundler.js:6:8
 
