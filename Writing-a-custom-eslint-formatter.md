@@ -62,7 +62,7 @@ You will receive an object result from each file eslint validates
 - **errorCount**: The number of errors for the given file
 - **warningCount**: the number of warnings for the give file
 
-So if you're writing a formatter that only cares about errors and warnings you can do something like this:
+So if you're writing a formatter that only cares about errors and warnings count you can do something like this:
 
 ```javascript
 module.exports = function (results) {
@@ -77,8 +77,6 @@ module.exports = function (results) {
   }
 };
 ```
-
-which will result in something like this when executed with eslint
 
 So running `eslint` with this custom formatter:
 
@@ -248,4 +246,4 @@ I'm not a huge fan of environment variables, but until [eslint allow passing par
 
 ## Another bonus
 
-Or you can simply use any of the nice formatters written by the community. Might I suggest `eslint-friendly-formatter`?
+Or you can simply use any of the nice formatters written by the community. Might I suggest [eslint-friendly-formatter](https://github.com/royriojas/eslint-friendly-formatter) #shamelessSelfPromotion?
